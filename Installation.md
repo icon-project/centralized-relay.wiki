@@ -139,7 +139,7 @@ In this section, we will go through the installation process of Centralized Rela
 
 6. Configure key store
 
-More information about configuring keystore is here: [Keystore](keystore.md)
+More information about configuring keystore is here: [Keystore](Keystore)
 
 7. Configure the relay to run as a service
 
