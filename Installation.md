@@ -11,7 +11,7 @@ In this section, we will go through the installation process of Centralized Rela
 3. **Docker**: This is an essential containerization tool used to run e2e tests.
   To install Docker on your system, refer to the [Docker Official Website](https://www.docker.com/).
 
-  For information about the e2e tests, refer to the [e2e tests](test) section.
+  For information about the e2e tests, refer to the [e2e tests](/test) section.
 
 4. **GIT**: This is an essential version control tool used to clone the project from the repository.
   To install GIT on your system, refer to the [GIT Official Website](https://git-scm.com/).
