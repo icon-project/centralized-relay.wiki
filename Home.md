@@ -7,9 +7,9 @@ And other chains such as Archway is in progress.
 
 ## Overview
 
-1. [Installation](Installation.md)
-2. [Keystore](Keystore.md)
-3. [KMS](KMS.md)
-4. [Database](Database.md)
-5. [E2E Testing](/test/README.md)
-6. [Resources](Resources.md)
+1. [Installation](Installation)
+2. [Keystore](Keystore)
+3. [KMS](KMS)
+4. [Database](Database)
+5. [E2E Testing](/test)
+6. [Resources](Resources)
