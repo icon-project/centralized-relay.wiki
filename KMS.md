@@ -1,0 +1,156 @@
+# KMS
+
+Currently only aws kms is supported.
+
+The kms is used to encrypt and decrypt the keystore files.
+
+Currently the relay encrypts the keystore password and stores it in the keystore file. The relay decrypts the password from the keystore file and uses it to sign the messages.
+
+The purpose of encrypting the password is to prevent the password from being exposed in the keystore file. This is to prevent the password from being exposed in case the keystore file is compromised.
+Also the ability to quickly change the password without having to change the keystore file.
+
+## AWS KMS
+
+The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials. The relay also needs the AWS region to be set in the `~/.aws/config` file. The relay uses the default region to access the AWS region.
+
+The aws credentials and region configuration are also accepted as environment variables and given preference over the configuration files. This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html).
+
+### Prerequisites
+
+- **AWS CLI**: This is an essential tool used to interact with AWS services.
+  To install AWS CLI on your system, refer to the [AWS CLI Official Website](https://aws.amazon.com/cli/).
+
+### Configuration
+
+1. Create a iam role for kms assuming the role from the ec2 instance that will be running the relay.
+
+```shell
+aws iam create-role --role-name crly-kms --assume-role-policy-document file://kms-role-trust-policy.json
+```
+
+kms-role-trust-policy.json
+
+```json
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+  ```
+
+2. Create policy for kms access.
+
+  ```shell
+  aws iam create-policy --policy-name crly-kms --policy-document file://kms-policy.json
+  ```
+
+  kms-policy.json
+
+   ```json
+   {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "CentralizedRelayKmsPolicy",
+          "Effect": "Allow",
+          "Action": [
+            "kms:Decrypt",
+            "kms:Encrypt",
+            "kms:ReEncrypt*",
+            "kms:CreateKey",
+            "kms:DescribeKey"
+          ],
+          "Resource": "*"
+        }
+      ]
+    }
+   ```
+
+  _**Note the policy arn from the output of the above command.**_
+
+3. Attach the policy to the role created in step 1.
+
+  ```shell
+  aws iam attach-role-policy --role-name crly-kms --policy-arn <policy-arn>
+  ```
+
+4. Attach to the ec2 instance the role created in step 1.
+
+  ```shell
+  aws ec2 associate-iam-instance-profile --instance-id <instance-id> --iam-instance-profile Name=crly-kms
+  ```
+
+5. Create a kms key.
+
+  ```shell
+  crly keystore init
+  ```
+
+  This will create a kms key and store the key id in the config file `kms-key-id` field.
+
+  verify using the following command.
+
+  ```shell
+  crly config show
+  ```
+
+### Troubleshooting
+
+1. If you get the following error while running the relay.
+
+  ```shell
+  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/crly-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  ```
+
+  This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
+
+  ```shell
+  aws iam attach-role-policy --role-name crly-kms-role --policy-arn <policy-arn>
+  ```
+
+2. If you get the following error while running the relay.
+
+  ```shell
+  panic: failed to decrypt keystore: InvalidCiphertextException: null
+  ```
+
+  This means that the kms key created in step 4 is not the same as the one stored in the config file. To fix this, run the following command.
+
+  ```shell
+  crly keystore init
+  ```
+
+3. If you get the following error while running the relay.
+
+  ```shell
+  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/crly-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  ```
+
+  This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
+
+  ```shell
+  aws iam attach-role-policy --role-name crly-kms-role --policy-arn <policy-arn>
+  ```
+
+4. If you get `the host https://kms..amazonaws.com not found` error.
+
+  ```shell
+  panic: failed to decrypt keystore: InvalidEndpointException: Unable to load credentials from service endpoint
+  ```
+
+  This means that the region is not detected correctly. To fix this, run the relayer command with the region environment variable.
+
+  ```shell
+  AWS_REGION=<region> crly keystore init
+  ```
+
+5. If you get kms key already exists error while `crly keystore init`.
+
+  Open config file and remove the field `kms-key-id`.

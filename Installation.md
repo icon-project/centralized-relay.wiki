@@ -1,0 +1,149 @@
+# Installation
+
+In this section, we will go through the installation process of Centralized Relay.
+
+## Prerequisites
+
+1. **Go Language**: Version 1.21.0 or higher. Make sure to have Go properly installed and configured on your system.
+  For detailed installation instructions, please visit the [Go Installation Guide](https://go.dev/doc/install).
+2. **GNU Make**: This is an essential build automation tool used to compile and build the project from source files.
+
+3. **Docker**: This is an essential containerization tool used to run e2e tests.
+  To install Docker on your system, refer to the [Docker Official Website](https://www.docker.com/).
+
+  For information about the e2e tests, refer to the [e2e tests](test) section.
+
+4. **GIT**: This is an essential version control tool used to clone the project from the repository.
+  To install GIT on your system, refer to the [GIT Official Website](https://git-scm.com/).
+
+5. **wget**: This is an essential tool used to download the project from the repository.
+  To install wget on your system, refer to the [wget Official Website](https://www.gnu.org/software/wget/).
+
+6. **tar**: This is an essential tool used to extract the project from the tarball.
+  To install tar on your system, refer to the [tar Official Website](https://www.gnu.org/software/tar/).
+
+## Installation
+
+1. Build the project from source files.
+
+    ```shell
+    git clone https://github.com/icon-project/centralized-relay.git
+    cd centralized-relay
+    make install
+    ```
+
+    Verify the installation and explore all the commands, sub commands and their usages.
+
+    ```shell
+    crly --version
+    ```
+
+2. Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
+
+    ```shell
+    ## for version v0.0.1-alpha4
+
+    wget https://github.com/icon-project/centralized-relay/releases/download/v0.0.1-alpha4/centralised-relay_0.0.1-alpha4_linux_amd64.tar.gz
+    tar -xvf centralised-relay_0.0.1-alpha4_linux_amd64.tar.gz
+    ```
+
+    Verify the installation and explore all the commands, sub commands and their usages.
+
+    ```shell
+    ./crly --version
+    ```
+
+## Configuration
+
+1. Move binaries to `/usr/local/bin` directory.
+
+    ```shell
+    sudo mv crly /usr/local/bin
+    ```
+
+2. Create systemd configuration
+
+      ```shell
+      sudo nano /etc/systemd/system/crly.service
+      ```
+
+      ```shell
+      [Unit]
+      Description=Centralized Relay
+      After=network.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/crly start
+      Restart=on-failure
+
+      [Install]
+      WantedBy=multi-user.target
+      ```
+
+3. Create configuration file
+
+    ```shell
+    crly config init
+    ```
+
+4. Add chains to configuration file
+
+    ```shell
+    crly chains add --file <chain-config-file-path>
+    ```
+
+    Example chains config file should look like this:
+
+    ICON:
+
+    ```json
+    {
+      "type": "icon",
+      "value": {
+        "rpc-url": "https://lisbon.net.solidwallet.io/api/v3/",
+        "keystore": "",
+        "start-height": 0,
+        "contract-address":"cxb2b31a5252bfcc9be29441c626b8b918d578a58b",
+        "network-id":3,
+        "nid": "0x2.icon" // this nid value should configured as same as on the contracts
+      }
+    }
+    ```
+
+    EVM:
+
+    ```json
+    {
+    "type": "evm",
+    "value": {
+        "rpc-url":"https://rpc-mumbai.maticvigil.com",
+        "verifier-rpc-url":"",
+        "start-height": 0,
+        "keystore": "",
+        "password": "secret",
+        "gas-price":10056,
+        "gas-limit": 200000,
+        "contract-address": "cx7bd6ad0ad8269bcc4b980c3025b349623fdd900e",
+        "concurrency": 3,
+        "nid": "0x13881.mumbai"
+      }
+    }
+    ```
+
+5. Verify the configuration
+
+    ```shell
+    crly chains list
+    ```
+
+6. Configure key store
+
+More information about configuring keystore is here: [Keystore](keystore.md)
+
+7. Configure the relay to run as a service
+
+    ```shell
+    sudo systemctl daemon-reload
+    sudo systemctl --now enable crly
+    ```
