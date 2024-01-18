@@ -18,9 +18,9 @@ The more detailed documentation for the commands can be found [here](../docs/key
 crly keystore --help
 ```
 
-## Create a eystore
+## Create a Keystore
 
-This is assuming that the [KMS](km.md) is configured correctly.
+This is assuming that the [KMS](KMS) is configured correctly.
 
 ## List all available chains
 
