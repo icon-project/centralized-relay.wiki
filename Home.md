@@ -11,5 +11,5 @@ And other chains such as Archway is in progress.
 2. [Keystore](Keystore)
 3. [KMS](KMS)
 4. [Database](Database)
-5. [E2E Testing](/test)
+5. [E2E Testing](https://github.com/icon-project/centralized-relay/tree/main/test)
 6. [Resources](Resources)
