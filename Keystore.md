@@ -70,4 +70,4 @@ crly keystore use --chain 0xa869.fuji --address 0xB89596d95b2183722F16d4C30B347d
 This command will use the keystore `0x7CE64B2479F39cA57705F328aa62Ba2be95461DE` for the chain `0xa869.fuji`. This command will also set the default keystore for the chain `0xa869.fuji`.
 
 The trust wallet address which relay will use will be also set to the centralised contract connection for the specified chain.
-The available chains can be listed using the command `crly config list`.
+The available chains can be listed using the command `crly chains list`.
