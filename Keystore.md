@@ -12,13 +12,13 @@ The aws credentials and region configuration are also accepted as environment va
 crly keystore [command] [flags]
 ```
 
-The more detailed documentation for the commands can be found [here](/docs/keystore.md).
+The more detailed documentation for the commands can be found [here](../docs/keystore.md).
 
 ```shell
 crly keystore --help
 ```
 
-## Create a keystore
+## Create a eystore
 
 This is assuming that the [KMS](km.md) is configured correctly.
 
