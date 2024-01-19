@@ -4,7 +4,7 @@ The centralized-rly database is used to store messages that are relayed or to be
 
 ## Usages
 
-The detailed documentation for the commands can be found [here](/docs/db.md).
+The detailed documentation for the commands can be found [here](../docs/db.md).
 
 ```bash
 crly db --help
