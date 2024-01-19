@@ -1,5 +1,3 @@
-# Resources
-
 ## XCALL-MULTI
 
 <https://github.com/icon-project/xcall-multi.git>
