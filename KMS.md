@@ -1,5 +1,3 @@
-# KMS
-
 Currently only aws kms is supported.
 
 The kms is used to encrypt and decrypt the keystore files.
