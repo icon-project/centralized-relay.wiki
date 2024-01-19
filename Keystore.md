@@ -1,5 +1,3 @@
-# Keystore
-
 The relay features built-in keystore functionality. This allows the relay to sign transactions and messages without the need for an external keystore. The relay keystore is encrypted using a password and stored in a file.
 
 The passowrd is stored and encrypted using AWS KMS. The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials. The relay also needs the AWS region to be set in the `~/.aws/config` file. The relay uses the default region to access the AWS region.
