@@ -72,6 +72,7 @@ In this section, we will go through the installation process of Centralized Rela
 
       [Service]
       Type=simple
+      User=ec2-user # change the user you want to run using
       ExecStart=/usr/local/bin/crly start
       Restart=on-failure
 
