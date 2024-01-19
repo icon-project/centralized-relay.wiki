@@ -23,7 +23,7 @@ This is assuming that the [KMS](KMS) is configured correctly.
 ## List all available chains
 
 ```shell
-crly config list
+crly chains list
 
 1: 0xa869.fuji          -> type(evm)
 2: 0x2.icon             -> type(icon)
