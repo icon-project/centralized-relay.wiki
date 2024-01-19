@@ -1,5 +1,3 @@
-# Home
-
 Centralized Relay is a project to relay messages between chains. It is a part of the ICON 2.0 project.
 
 Currently, it supports relaying messages between ICON and EVM compatible chains.
