@@ -1,5 +1,3 @@
-# Installation
-
 In this section, we will go through the installation process of Centralized Relay.
 
 ## Prerequisites
