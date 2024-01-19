@@ -144,5 +144,7 @@ More information about configuring keystore is here: [Keystore](Keystore)
 
     ```shell
     sudo systemctl daemon-reload
+    ```
+    ```
     sudo systemctl --now enable crly
     ```
