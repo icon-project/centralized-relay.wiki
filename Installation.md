@@ -33,7 +33,7 @@ In this section, we will go through the installation process of Centralized Rela
     Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
-    crly --version
+    centralized-relay --version
     ```
 
 2. Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
@@ -42,13 +42,13 @@ In this section, we will go through the installation process of Centralized Rela
     ## for version v0.0.1-alpha4
 
     wget https://github.com/icon-project/centralized-relay/releases/download/v0.0.1-alpha4/centralised-relay_0.0.1-alpha4_linux_amd64.tar.gz
-    tar -xvf centralised-relay_0.0.1-alpha4_linux_amd64.tar.gz
+    tar -xvf centralized-relay_0.0.1-alpha4_linux_amd64.tar.gz
     ```
 
     Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
-    ./crly --version
+    ./centralized-relay --version
     ```
 
 ## Configuration
@@ -56,7 +56,7 @@ In this section, we will go through the installation process of Centralized Rela
 1. Move binaries to `/usr/local/bin` directory.
 
     ```shell
-    sudo mv crly /usr/local/bin
+    sudo mv centralized-relay /usr/local/bin/crly ## rename centralized-relay binary to something shorter
     ```
 
 2. Create systemd configuration
@@ -123,7 +123,7 @@ In this section, we will go through the installation process of Centralized Rela
         "password": "secret",
         "gas-price":10056,
         "gas-limit": 200000,
-        "contract-address": "cx7bd6ad0ad8269bcc4b980c3025b349623fdd900e",
+        "contract-address": "0x2500986cCD5e804B206925780e66628e88fE49f3",
         "concurrency": 3,
         "nid": "0x13881.mumbai"
       }
