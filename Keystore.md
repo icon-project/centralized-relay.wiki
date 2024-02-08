@@ -7,13 +7,13 @@ The aws credentials and region configuration are also accepted as environment va
 ## Usage
 
 ```shell
-crly keystore [command] [flags]
+centralized-relay keystore [command] [flags]
 ```
 
 The more detailed documentation for the commands can be found [here](https://github.com/icon-project/centralized-relay/blob/main/docs/keystore.md).
 
 ```shell
-crly keystore --help
+centralized-relay keystore --help
 ```
 
 ## Create a Keystore
@@ -23,14 +23,14 @@ This is assuming that the [KMS](KMS) is configured correctly.
 ## List all available chains
 
 ```shell
-crly chains list
+centralized-relay chains list
 
 1: 0xa869.fuji          -> type(evm)
 2: 0x2.icon             -> type(icon)
 ```
 
 ```shell
-crly keystore create --chain 0xa869.fuji  --password test
+centralized-relay keystore create --chain 0xa869.fuji  --password test
 ```
 
 This command will create a keystore for the chain `0xa869.fuji` and store it in the default keystore directory. The default keystore directory is `~/.centralized-relay/keystore/<chain-id>`.
@@ -38,7 +38,7 @@ This command will create a keystore for the chain `0xa869.fuji` and store it in 
 ## Import a keystore
 
 ```shell
-crly keystore import --chain 0x2.icon --file <keystore-file-path-to-import> --password <password for existing keystore>
+centralized-relay keystore import --chain 0x2.icon --file <keystore-file-path-to-import> --password <password for existing keystore>
 ```
 
 This command will import the keystore from the file and store it in the default keystore directory. The default keystore directory is `~/.centralized-relay/keystore/<chain-id>`.
@@ -46,7 +46,7 @@ This command will import the keystore from the file and store it in the default 
 ## List all available keystores
 
 ```shell
-crly keystore list --chain 0xa869.fuji
+centralized-relay keystore list --chain 0xa869.fuji
 ```
 
 This command will list all the available keystores for the chain `0xa869.fuji`.
@@ -62,10 +62,10 @@ This command will list all the available keystores for the chain `0xa869.fuji`.
 ## Use a keystore
 
 ```shell
-crly keystore use --chain 0xa869.fuji --address 0xB89596d95b2183722F16d4C30B347dadbf8C941a
+centralized-relay keystore use --chain 0xa869.fuji --address 0xB89596d95b2183722F16d4C30B347dadbf8C941a
 ```
 
 This command will use the keystore `0x7CE64B2479F39cA57705F328aa62Ba2be95461DE` for the chain `0xa869.fuji`. This command will also set the default keystore for the chain `0xa869.fuji`.
 
 The trust wallet address which relay will use will be also set to the centralised contract connection for the specified chain.
-The available chains can be listed using the command `crly chains list`.
+The available chains can be listed using the command `centralized-relay chains list`.

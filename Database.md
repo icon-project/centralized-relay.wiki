@@ -7,35 +7,35 @@ The centralized-rly database is used to store messages that are relayed or to be
 The detailed documentation for the commands can be found [here](https://github.com/icon-project/centralized-relay/blob/main/docs/db.md).
 
 ```bash
-crly db --help
+centralized-relay db --help
 ```
 
 ### List all the messages in the database
 
 ```bash
-crly db messages list --chain 0x2.icon
+centralized-relay db messages list --chain 0x2.icon
 ```
 
 ### Relay a message from the database manually that is not yet relayed and unknown to the relay on height 32359902
 
 ```bash
-crly db messages relay --chain 0x2.icon --sn 1 --height 32359902
+centralized-relay db messages relay --chain 0x2.icon --sn 1 --height 32359902
 ```
 
 ### Relay a message from the database manually that is not yet relayed but exists on the database
 
 ```bash
-crly db messages relay --chain 0x2.icon --sn 1
+centralized-relay db messages relay --chain 0x2.icon --sn 1
 ```
 
 ### Remove a message from the database
 
 ```bash
-crly db messages remove --chain 0x2.icon --sn 1
+centralized-relay db messages remove --chain 0x2.icon --sn 1
 ```
 
 ### Prune the database
 
 ```bash
-crly db prune
+centralized-relay db prune
 ```

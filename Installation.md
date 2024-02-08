@@ -30,10 +30,18 @@ In this section, we will go through the installation process of Centralized Rela
     make install
     ```
 
+    **Note**: The above command will build the project and install the binary in the `$GOPATH/bin` directory.
+
+    Add the go binary path to the system environment variable.
+
+    ```shell
+    export PATH=$PATH:$GOPATH/bin
+    ```
+
     Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
-    crly --version
+    centralized-relay --version
     ```
 
 2. Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
@@ -48,7 +56,7 @@ In this section, we will go through the installation process of Centralized Rela
     Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
-    ./crly --version
+    ./centralized-relay --version
     ```
 
 ## Configuration
@@ -56,13 +64,13 @@ In this section, we will go through the installation process of Centralized Rela
 1. Move binaries to `/usr/local/bin` directory.
 
     ```shell
-    sudo mv crly /usr/local/bin
+    sudo mv centralized-relay /usr/local/bin
     ```
 
 2. Create systemd configuration
 
       ```shell
-      sudo nano /etc/systemd/system/crly.service
+      sudo nano /etc/systemd/system/centralized-relay.service
       ```
 
       ```shell
@@ -73,7 +81,7 @@ In this section, we will go through the installation process of Centralized Rela
       [Service]
       Type=simple
       User=ec2-user # change the user you want to run using
-      ExecStart=/usr/local/bin/crly start
+      ExecStart=/usr/local/bin/centralized-relay start
       Restart=on-failure
 
       [Install]
@@ -83,13 +91,13 @@ In this section, we will go through the installation process of Centralized Rela
 3. Create configuration file
 
     ```shell
-    crly config init
+    centralized-relay config init
     ```
 
 4. Add chains to configuration file
 
     ```shell
-    crly chains add --file <chain-config-file-path>
+    centralized-relay chains add --file <chain-config-file-path>
     ```
 
     Example chains config file should look like this:
@@ -133,7 +141,7 @@ In this section, we will go through the installation process of Centralized Rela
 5. Verify the configuration
 
     ```shell
-    crly chains list
+    centralized-relay chains list
     ```
 
 6. Configure key store
@@ -145,6 +153,7 @@ More information about configuring keystore is here: [Keystore](Keystore)
     ```shell
     sudo systemctl daemon-reload
     ```
+
     ```
-    sudo systemctl --now enable crly
+    sudo systemctl --now enable centralized-relay
     ```

@@ -23,7 +23,7 @@ The aws credentials and region configuration are also accepted as environment va
 1. Create a iam role for kms assuming the role from the ec2 instance that will be running the relay.
 
 ```shell
-aws iam create-role --role-name crly-kms --assume-role-policy-document file://kms-role-trust-policy.json
+aws iam create-role --role-name centralized-relay-kms --assume-role-policy-document file://kms-role-trust-policy.json
 ```
 
 kms-role-trust-policy.json
@@ -46,7 +46,7 @@ kms-role-trust-policy.json
 2. Create policy for kms access.
 
   ```shell
-  aws iam create-policy --policy-name crly-kms --policy-document file://kms-policy.json
+  aws iam create-policy --policy-name centralized-relay-kms --policy-document file://kms-policy.json
   ```
 
   kms-policy.json
@@ -76,19 +76,19 @@ kms-role-trust-policy.json
 3. Attach the policy to the role created in step 1.
 
   ```shell
-  aws iam attach-role-policy --role-name crly-kms --policy-arn <policy-arn>
+  aws iam attach-role-policy --role-name centralized-relay-kms --policy-arn <policy-arn>
   ```
 
 4. Attach to the ec2 instance the role created in step 1.
 
   ```shell
-  aws ec2 associate-iam-instance-profile --instance-id <instance-id> --iam-instance-profile Name=crly-kms
+  aws ec2 associate-iam-instance-profile --instance-id <instance-id> --iam-instance-profile Name=centralized-relay-kms
   ```
 
 5. Create a kms key.
 
   ```shell
-  crly keystore init
+  centralized-relay keystore init
   ```
 
   This will create a kms key and store the key id in the config file `kms-key-id` field.
@@ -96,7 +96,7 @@ kms-role-trust-policy.json
   verify using the following command.
 
   ```shell
-  crly config show
+  centralized-relay config show
   ```
 
 ### Troubleshooting
@@ -104,13 +104,13 @@ kms-role-trust-policy.json
 1. If you get the following error while running the relay.
 
   ```shell
-  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/crly-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
   ```
 
   This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
 
   ```shell
-  aws iam attach-role-policy --role-name crly-kms-role --policy-arn <policy-arn>
+  aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
   ```
 
 2. If you get the following error while running the relay.
@@ -122,19 +122,19 @@ kms-role-trust-policy.json
   This means that the kms key created in step 4 is not the same as the one stored in the config file. To fix this, run the following command.
 
   ```shell
-  crly keystore init
+  centralized-relay keystore init
   ```
 
 3. If you get the following error while running the relay.
 
   ```shell
-  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/crly-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
   ```
 
   This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
 
   ```shell
-  aws iam attach-role-policy --role-name crly-kms-role --policy-arn <policy-arn>
+  aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
   ```
 
 4. If you get `the host https://kms..amazonaws.com not found` error.
@@ -146,9 +146,9 @@ kms-role-trust-policy.json
   This means that the region is not detected correctly. To fix this, run the relayer command with the region environment variable.
 
   ```shell
-  AWS_REGION=<region> crly keystore init
+  AWS_REGION=<region> centralized-relay keystore init
   ```
 
-5. If you get kms key already exists error while `crly keystore init`.
+5. If you get kms key already exists error while `centralized-relay keystore init`.
 
   Open config file and remove the field `kms-key-id`.
