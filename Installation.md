@@ -21,8 +21,9 @@ In this section, we will go through the installation process of Centralized Rela
   To install tar on your system, refer to the [tar Official Website](https://www.gnu.org/software/tar/).
 
 ## Installation
+For installation you can either clone the repo and install or download the binaries:
 
-1. Build the project from source files.
+### Build the project from source files.
 
     ```shell
     git clone https://github.com/icon-project/centralized-relay.git
@@ -36,7 +37,7 @@ In this section, we will go through the installation process of Centralized Rela
     centralized-relay --version
     ```
 
-2. Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
+### Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
 
     ```shell
     ## for version v0.0.1-alpha4
