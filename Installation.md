@@ -38,6 +38,13 @@ In this section, we will go through the installation process of Centralized Rela
     export PATH=$PATH:$GOPATH/bin
     ```
 
+    Make it permanent by adding the above command to the `.bashrc` file.
+
+    ```zsh
+    echo "export PATH=$PATH:$GOPATH/bin" >> ~/.bashrc ## for bash
+    echo "export PATH=$PATH:$GOPATH/bin" >> ~/.zshrc ## for zsh
+    ```
+
     Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
