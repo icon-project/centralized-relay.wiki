@@ -89,6 +89,7 @@ For installation you can either clone the repo and install or download the binar
 
       [Service]
       Type=simple
+      Environment=AWS_REGION=us-east-1
       User=ec2-user # change the user you want to run using
       ExecStart=/usr/local/bin/centralized-relay start
       Restart=on-failure
