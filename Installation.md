@@ -14,11 +14,14 @@ In this section, we will go through the installation process of Centralized Rela
 4. **GIT**: This is an essential version control tool used to clone the project from the repository.
   To install GIT on your system, refer to the [GIT Official Website](https://git-scm.com/).
 
-5. **wget**: This is an essential tool used to download the project from the repository.
+5. **wget**: This is an essential tool used to download the binaries from the release.
   To install wget on your system, refer to the [wget Official Website](https://www.gnu.org/software/wget/).
 
 6. **tar**: This is an essential tool used to extract the project from the tarball.
   To install tar on your system, refer to the [tar Official Website](https://www.gnu.org/software/tar/).
+
+7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relyer.
+  To install aws-cli on your system, refer to the [aws-cli Official Website](https://aws.amazon.com/cli/).
 
 ## Installation
 
