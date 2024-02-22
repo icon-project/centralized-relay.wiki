@@ -1,6 +1,6 @@
 The relay features built-in keystore functionality. This allows the relay to sign transactions and messages without the need for an external keystore. The relay keystore is encrypted using a password and stored in a file.
 
-The passowrd is stored and encrypted using AWS [KMS](./KMS.md). The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials. The relay also needs the AWS region to be set in the `~/.aws/config` file. The relay uses the default region to access the AWS region.
+The passowrd is stored and encrypted using AWS [KMS](./KMS). The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials. The relay also needs the AWS region to be set in the `~/.aws/config` file. The relay uses the default region to access the AWS region.
 
 The aws credentials and region configuration are also accepted as environment variables and given preference over the configuration files. This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html).
 
