@@ -6,7 +6,6 @@ The aws credentials and region configuration are also accepted as environment va
 
 The KMS guide can be found [here](./KMS).
 
-
 ## Usage
 
 ```shell
@@ -33,7 +32,7 @@ centralized-relay chains list
 ```
 
 ```shell
-centralized-relay keystore create --chain 0xa869.fuji  --password test
+centralized-relay keystore new --chain 0xa869.fuji  --password test
 ```
 
 This command will create a keystore for the chain `0xa869.fuji` and store it in the default keystore directory. The default keystore directory is `~/.centralized-relay/keystore/<chain-id>`.
@@ -41,7 +40,7 @@ This command will create a keystore for the chain `0xa869.fuji` and store it in 
 ## Import a keystore
 
 ```shell
-centralized-relay keystore import --chain 0x2.icon --file <keystore-file-path-to-import> --password <password for existing keystore>
+centralized-relay keystore import --chain 0x2.icon --keystore <keystore-file-path-to-import> --password <password for existing keystore>
 ```
 
 This command will import the keystore from the file and store it in the default keystore directory. The default keystore directory is `~/.centralized-relay/keystore/<chain-id>`.
