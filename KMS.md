@@ -46,7 +46,7 @@ kms-role-trust-policy.json
 2. Create policy for kms access.
 
   ```shell
-  aws iam create-policy --policy-name centralized-relay-kms --policy-document file://kms-policy.json
+  aws iam put-role-policy --role-name centralized-relay-kms --policy-name centralized-relay-kms --policy-document file://kms-policy.json
   ```
 
   kms-policy.json
@@ -79,13 +79,29 @@ kms-role-trust-policy.json
   aws iam attach-role-policy --role-name centralized-relay-kms --policy-arn <policy-arn>
   ```
 
-4. Attach to the ec2 instance the role created in step 1.
+4. Create Instance profile.
+
+```shell
+aws iam create-instance-profile --instance-profile-name centralized-relay-kms
+```
+
+5. Add role to instance policy
+
+```shell
+aws iam add-role-to-instance-profile --instance-profile-name centralized-relay-kms --role-name centralized-relay-kms
+```
+
+6. Create ec2 instance from dashboard according to.
+
+  _**Note the instance id from the output of the above command.**_
+
+7. Attach instance profile to the ec2 instance.
 
   ```shell
   aws ec2 associate-iam-instance-profile --instance-id <instance-id> --iam-instance-profile Name=centralized-relay-kms
   ```
 
-5. Create a kms key.
+8. Create a kms key.
 
   ```shell
   centralized-relay keystore init
