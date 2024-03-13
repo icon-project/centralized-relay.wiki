@@ -91,9 +91,7 @@ aws iam create-instance-profile --instance-profile-name centralized-relay-kms
 aws iam add-role-to-instance-profile --instance-profile-name centralized-relay-kms --role-name centralized-relay-kms
 ```
 
-6. Create ec2 instance from dashboard according to.
-
-  _**Note the instance id from the output of the above command.**_
+6. Create ec2 instance from dashboard and note the `instance-id`.
 
 7. Attach instance profile to the ec2 instance.
 
