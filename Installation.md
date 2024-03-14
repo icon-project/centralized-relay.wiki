@@ -23,8 +23,8 @@ In this section, we will go through the installation process of Centralized Rela
 7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relayer.
   To install aws-cli on your system, refer to the [aws-cli Official Website](https://aws.amazon.com/cli/).
 
-8. Contracts used by relayer should be deployed on the respective chains.
-   Resources for the contracts can be found [Resource](Resources)
+8. **Contracts**: Relayer uses xcall and bridge connection contracts with xcall.
+   Resources for the deploying contracts can be found [Resource](Resources)
 
 ## Installation
 
