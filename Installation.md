@@ -2,7 +2,7 @@ In this section, we will go through the installation process of Centralized Rela
 
 ## Prerequisites
 
-1. **Go Language**: Version 1.21.0 or higher. Make sure to have Go properly installed and configured on your system.
+1. **Go Language**: [optional] Version 1.21.0 or higher. Make sure to have Go properly installed and configured on your system.
   For detailed installation instructions, please visit the [Go Installation Guide](https://go.dev/doc/install).
 2. **GNU Make**: This is an essential build automation tool used to compile and build the project from source files.
 
@@ -23,11 +23,29 @@ In this section, we will go through the installation process of Centralized Rela
 7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relyer.
   To install aws-cli on your system, refer to the [aws-cli Official Website](https://aws.amazon.com/cli/).
 
+8. Contracts used by relayer should be deployed on the respective chains.
+Resources for the contracts can be found [Resource](Resources)
+
 ## Installation
+
+1. Prepare the environment
+
+| CPU | RAM | Storage |
+| --- | --- | ------- |
+| 2 vCPUs | 4 GB | * GB |
+
+**Note:** The above configuration is recommended for the production environment.
+
+Relay has been tested on the following operating systems:
+
+- Ubuntu 22.04 and later
+- MacOS 16.0 and later
+- Amazon Linux 2
+- Arch Linux
 
 For installation you can either clone the repo and install or download the binaries:
 
-1. Build the project from source files.
+1. Build the project from source.
 
     ```shell
     git clone https://github.com/icon-project/centralized-relay.git
