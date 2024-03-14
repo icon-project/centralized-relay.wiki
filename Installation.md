@@ -20,11 +20,11 @@ In this section, we will go through the installation process of Centralized Rela
 6. **tar**: This is an essential tool used to extract the project from the tarball.
   To install tar on your system, refer to the [tar Official Website](https://www.gnu.org/software/tar/).
 
-7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relyer.
+7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relayer.
   To install aws-cli on your system, refer to the [aws-cli Official Website](https://aws.amazon.com/cli/).
 
 8. Contracts used by relayer should be deployed on the respective chains.
-Resources for the contracts can be found [Resource](Resources)
+   Resources for the contracts can be found [Resource](Resources)
 
 ## Installation
 
