@@ -4,6 +4,22 @@ Commands to configure the centralized relay using the cli are as follows:
 
 ```bash
 centralized-relay config init [flags]
+
+Flags:
+  --config string   The path to config file. (default is $HOME/.centralized-relay/config.yaml)
+```
+
+Show the current configuration
+
+```bash
+centralized-relay config show [flags]
+
+Flags:
+  --config string   The path to config file. (default is $HOME/.centralized-relay/config.yaml)
 ```
 
 This command will create the config file if it does not exist.
+
+The examples config and can be found on the [here](https://github.com/icon-project/centralized-relay/blob/main/docs/config.md) page.
+
+Chain specific files can be located [example](https://github.com/icon-project/centralized-relay/blob/main/example) directory.
