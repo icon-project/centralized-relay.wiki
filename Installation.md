@@ -131,43 +131,7 @@ For installation you can either clone the repo and install or download the binar
     centralized-relay chains add --file <chain-config-file-path>
     ```
 
-    Example chains config file should look like this:
-
-    ICON:
-
-    ```json
-    {
-      "type": "icon",
-      "value": {
-        "rpc-url": "https://lisbon.net.solidwallet.io/api/v3/",
-        "keystore": "",
-        "start-height": 0,
-        "contract-address":"cxb2b31a5252bfcc9be29441c626b8b918d578a58b",
-        "network-id":3,
-        "nid": "0x2.icon" // this nid value should configured as same as on the contracts
-      }
-    }
-    ```
-
-    EVM:
-
-    ```json
-    {
-    "type": "evm",
-    "value": {
-        "rpc-url":"https://rpc-mumbai.maticvigil.com",
-        "verifier-rpc-url":"",
-        "start-height": 0,
-        "keystore": "",
-        "password": "secret",
-        "gas-price":10056,
-        "gas-limit": 200000,
-        "contract-address": "0x2500986cCD5e804B206925780e66628e88fE49f3",
-        "concurrency": 3,
-        "nid": "0x13881.mumbai"
-      }
-    }
-    ```
+    Configs examples and details can be found [here](Configuration)
 
 5. Verify the configuration
 
@@ -187,4 +151,16 @@ More information about configuring keystore is here: [Keystore](Keystore)
 
     ```
     sudo systemctl --now enable centralized-relay
+    ```
+
+8. Verify the service
+
+    ```shell
+    sudo systemctl status centralized-relay
+    ```
+
+9. Live logs
+
+    ```shell
+    journalctl -u centralized-relay -f
     ```
