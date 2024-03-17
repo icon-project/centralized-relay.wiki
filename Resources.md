@@ -1,4 +1,4 @@
-## XCALL-MULTI
+Running centralized relay requires contracts to be deployed on the chains. Following are the resources for the contracts and the deployments.
 
 <https://github.com/icon-project/xcall-multi.git>
 
