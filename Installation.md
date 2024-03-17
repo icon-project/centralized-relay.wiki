@@ -32,7 +32,7 @@ In this section, we will go through the installation process of Centralized Rela
 
 | CPU | RAM | Storage |
 | --- | --- | ------- |
-| 2 vCPUs | 4 GB | * GB |
+| 2 vCPUs | 4 GB | 8* GB |
 
 **Note:** The above configuration is recommended for the production environment.
 
@@ -74,7 +74,7 @@ For installation you can either clone the repo and install or download the binar
     centralized-relay --version
     ```
 
-2. Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
+2. Download binary from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
 
     ```shell
     ## for version v0.0.1-alpha4
@@ -112,7 +112,7 @@ For installation you can either clone the repo and install or download the binar
       Type=simple
       Environment=AWS_REGION=us-east-1
       User=ec2-user # change the user you want to run using
-      ExecStart=/usr/local/bin/centralized-relay start
+      ExecStart=/usr/local/bin/centralized-relay start  ## note the binary name you're using
       Restart=on-failure
 
       [Install]
