@@ -4,7 +4,7 @@ The passowrd is stored and encrypted using AWS [KMS](./KMS). The relay uses the 
 
 The aws credentials and region configuration are also accepted as environment variables and given preference over the configuration files. This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html).
 
-The KMS guide can be found [here](./KMS).
+**The KMS guide can be found on [KMS](./KMS) section.**
 
 ## Usage
 
