@@ -1,6 +1,6 @@
 # Database
 
-The centralized-rly database is used to store messages that are relayed or to be relayed between chains also the chain's last block information.
+The centralized-relay database is used to store messages that are relayed or to be relayed between chains also the chain's last block information.
 
 ## Usages
 
