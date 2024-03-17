@@ -4,11 +4,12 @@ In this section, we will go through the installation process of Centralized Rela
 
 1. **Go Language**: [optional] Version 1.21.0 or higher. Make sure to have Go properly installed and configured on your system.
   For detailed installation instructions, please visit the [Go Installation Guide](https://go.dev/doc/install).
-2. **GNU Make**: This is an essential build automation tool used to compile and build the project from source files.
+
+2. **GNU Make**:
+  This is an essential build automation tool used to compile and build the project from source files.
 
 3. **Docker**: This is an essential containerization tool used to run e2e tests.
   To install Docker on your system, refer to the [Docker Official Website](https://www.docker.com/).
-
   For information about the e2e tests, refer to the [e2e tests](<https://github.com/icon-project/centralized-relay/tree/main/test>) section.
 
 4. **GIT**: This is an essential version control tool used to clone the project from the repository.
@@ -28,120 +29,160 @@ In this section, we will go through the installation process of Centralized Rela
 
 ## Installation
 
-1. Prepare the environment
+  1. Prepare the environment
 
-| CPU | RAM | Storage |
-| --- | --- | ------- |
-| 2 vCPUs | 4 GB | 8* GB |
+  | CPU | RAM | Storage |
+  | --- | --- | ------- |
+  | 2 vCPUs | 4 GB | 8* GB |
 
-**Note:** The above configuration is recommended for the production environment.
+  **Note:** The above configuration is recommended for the production environment.
 
-Relay has been tested on the following operating systems:
+  Relay has been tested on the following operating systems:
 
 - Ubuntu 22.04 and later
 - MacOS 16.0 and later
 - Amazon Linux 2
 - Arch Linux
 
-For installation you can either clone the repo and install or download the binaries:
+1. For installation you can either clone the repo and install or download the binaries:
 
-1. Build the project from source.
+- **Build the project from source** (recommended for development and testing purposes skip to step 2 below for production environment)
 
-    ```shell
-    git clone https://github.com/icon-project/centralized-relay.git
-    cd centralized-relay
-    make install
-    ```
+  Install the required packages
 
-    **Note**: The above command will build the project and install the binary in the `$GOPATH/bin` directory.
+  ```shell
+  ## for ubuntu and debian
+  sudo apt-get update && sudo apt-get install -y wget tar make git golang-go
+  ```
 
-    Add the go binary path to the system environment variable.
+  ```shell
+  ## for mac, assuming you have homebrew installed
+  brew install wget tar make git
+  ```
 
-    ```shell
-    export PATH=$PATH:$GOPATH/bin
-    ```
+  ```shell
+  ## for amazon linux
+  sudo yum update && sudo yum install -y wget tar make git go
+  ```
 
-    Make it permanent by adding the above command to the `.bashrc` file.
+  ```shell
+  ## for arch linux
+  sudo pacman -Syu && sudo pacman -S wget tar make git go --noconfirm
+  ```
 
-    ```zsh
-    echo "export PATH=$PATH:$GOPATH/bin" >> ~/.bashrc ## for bash
-    echo "export PATH=$PATH:$GOPATH/bin" >> ~/.zshrc ## for zsh
-    ```
+  ```shell
+  git clone https://github.com/icon-project/centralized-relay.git
+  cd centralized-relay
+  make install
+  ```
 
-    Verify the installation and explore all the commands, sub commands and their usages.
+  **Note**: The above command will build the project and install the binary in the `$GOPATH/bin` directory.
+
+  Add the go binary path to the system environment variable.
+
+  ```shell
+  ## for bash
+  echo "export GOPATH=${GOPATH-:~/go}/bin" >> ~/.bashrc
+  echo "export PATH=$PATH:$GOPATH" >> ~/.bashrc
+  source ~/.bashrc
+  ```
+
+  ```shell
+  ## for zsh
+  echo "export GOPATH=${GOPATH-:~/go}/bin" >> ~/.zshrc
+  echo "export PATH=$PATH:$GOPATH" >> ~/.zshrc
+
+  source ~/.zshrc
+  ```
+
+  ```shell
+  ln -sf $(which centralized-relay) /usr/bin/crly
+  ```
+
+  Verify the installation and explore all the commands, sub commands and their usages.
 
     ```shell
     centralized-relay --version
     ```
 
-2. Download binary from [releases page](<https://github.com/icon-project/centralized-relay/tags>).
+- **Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).**
 
-    ```shell
-    ## for version v0.0.1-alpha4
+  ```shell
+  ## for version v1.1.0
 
-    wget https://github.com/icon-project/centralized-relay/releases/download/v0.0.1-alpha4/centralised-relay_0.0.1-alpha4_linux_amd64.tar.gz
-    tar -xvf centralized-relay_0.0.1-alpha4_linux_amd64.tar.gz
-    ```
+  wget https://github.com/icon-project/centralized-relay/releases/download/v1.1.0/centralised-relay_1.1.0_linux_amd64.tar.gz
+  tar -xvf centralized-relay_1.1.0_linux_amd64.tar.gz ## for linux x86_64
+  ```
 
-    Verify the installation and explore all the commands, sub commands and their usages.
+  ```shell
+  wget https://github.com/icon-project/centralized-relay/releases/download/v1.1.0/centralised-relay_1.1.0_arm64.tar.gz
+  tar -xvf centralized-relay_1.1.0_arm64.tar.gz ## for arm64 (apple silicon)
+  ```
 
-    ```shell
-    ./centralized-relay --version
-    ```
+  Verify the installation and explore all the commands, sub commands and their usages.
+
+  ```shell
+  ./centralized-relay --version
+  ```
+
+  ```shell
+  mv centralized-relay /usr/bin/crly ## rename centralized-relay binary to something shorter
+  ```
 
 ## Configuration
 
-1. Move binaries to `/usr/local/bin` directory.
+1. Add chains to configuration file
+
+    Follow through the [Configuration](Configuration) guide to add chains to the relay.
+
+2. Verify the configured chains
 
     ```shell
-    sudo mv centralized-relay /usr/local/bin/crly ## rename centralized-relay binary to something shorter
+    crly chains list
     ```
 
-2. Create systemd configuration
+3. Configure key store
 
-      ```shell
-      sudo nano /etc/systemd/system/centralized-relay.service
-      ```
+    More information about configuring keystore is here: [Keystore](Keystore)
 
-      ```shell
-      [Unit]
-      Description=Centralized Relay
-      After=network.target
+4. Configure contracts
 
-      [Service]
-      Type=simple
-      Environment=AWS_REGION=us-east-1
-      User=ec2-user # change the user you want to run using
-      ExecStart=/usr/local/bin/centralized-relay start  ## note the binary name you're using
-      Restart=on-failure
+    In this step, you can review the contract details, chain details, and keystore details. Contracts deploymnet instructions can be found [here](Resources)
 
-      [Install]
-      WantedBy=multi-user.target
-      ```
+    Add the contract details to the configuration file in the `contracts` section for each chain. Both `xcall` and `connection` are supported individually.
 
-3. Create configuration file
+5. Review the configuration file
 
     ```shell
-    centralized-relay config init
+    crly config show
     ```
 
-4. Add chains to configuration file
+6. Create systemd configuration
+
+    This step will guide you through the configurating the relay to run as a service on the system using systemd init system.
+
+    This is only required if you want to run the relay as a service.
 
     ```shell
-    centralized-relay chains add --file <chain-config-file-path>
+    sudo nano /etc/systemd/system/centralized-relay.service
     ```
-
-    Configs examples and details can be found [here](Configuration)
-
-5. Verify the configuration
 
     ```shell
-    centralized-relay chains list
+    [Unit]
+    Description=Centralized Relay
+    After=network.target
+
+    [Service]
+    Type=simple
+    Environment=AWS_REGION=us-east-1    # change the region you want to run using if using KMS
+    Environment=AWS_PROFILE=default      # change the profile you want to run using if using KMS
+    User=ec2-user                       # change the user you want to run using, default is ec2-user on amazon linux 2 and ubuntu for ubuntu
+    ExecStart=/usr/bin/crly start       # assuming the binary is moved to /usr/bin/crly
+    Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
     ```
-
-6. Configure key store
-
-More information about configuring keystore is here: [Keystore](Keystore)
 
 7. Configure the relay to run as a service
 
@@ -149,7 +190,7 @@ More information about configuring keystore is here: [Keystore](Keystore)
     sudo systemctl daemon-reload
     ```
 
-    ```
+    ```shell
     sudo systemctl --now enable centralized-relay
     ```
 
@@ -159,8 +200,8 @@ More information about configuring keystore is here: [Keystore](Keystore)
     sudo systemctl status centralized-relay
     ```
 
-9. Live logs
+9. Live logs ( ctrl + c to exit )
 
     ```shell
-    journalctl -u centralized-relay -f
+    sudo journalctl -u centralized-relay -f
     ```
