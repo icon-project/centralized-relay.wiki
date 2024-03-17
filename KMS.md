@@ -32,10 +32,6 @@ This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/
 
 1. Create a iam role for kms assuming the role from the ec2 instance that will be running the relay.
 
-    ```shell
-    aws iam create-role --role-name centralized-relay-kms --assume-role-policy-document file://kms-role-trust-policy.json
-    ```
-
     `kms-role-trust-policy.json`
 
     ```json
@@ -51,6 +47,10 @@ This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/
         }
       ]
     }
+    ```
+
+    ```shell
+    aws iam create-role --role-name centralized-relay-kms --assume-role-policy-document file://kms-role-trust-policy.json
     ```
 
 2. Create policy for kms access.
@@ -111,68 +111,64 @@ This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/
 
 7. Create a kms key.
 
-  ```shell
-  centralized-relay keystore init
-  ```
+    ```shell
+    centralized-relay keystore init
+    ```
 
-  This will create a kms key and store the key id in the config file `kms-key-id` field.
+    This will create a kms key and store the key id in the config file `kms-key-id` field.
 
-  verify using the following command.
+    verify using the following command.
 
-  ```shell
-  centralized-relay config show
-  ```
+    ```shell
+    centralized-relay config show
+    ```
 
 ### Troubleshooting
 
 1. If you get the following error while running the relay.
 
-  ```shell
-  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-  ```
+    ```shell
+    panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    ```
 
-  This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
+    This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
 
-  ```shell
-  aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
-  ```
+    ```shell
+    aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
+    ```
 
 2. If you get the following error while running the relay.
 
-  ```shell
-  panic: failed to decrypt keystore: InvalidCiphertextException: null
-  ```
+    ```shell
+    panic: failed to decrypt keystore: InvalidCiphertextException: null
+    ```
 
-  This means that the kms key created in step 4 is not the same as the one stored in the config file. To fix this, run the following command.
+    This means that the kms key created in step 4 is not the same as the one stored in the config file. To fix this, run the following command.
 
-  ```shell
-  centralized-relay keystore init
-  ```
+    ```shell
+    centralized-relay keystore init
+    ```
 
 3. If you get the following error while running the relay.
 
-  ```shell
-  panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-  ```
+    ```shell
+    panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+    ```
 
-  This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
+    This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
 
-  ```shell
-  aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
-  ```
+    ```shell
+    aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
+    ```
 
 4. If you get `the host https://kms..amazonaws.com not found` error.
 
-  ```shell
-  panic: failed to decrypt keystore: InvalidEndpointException: Unable to load credentials from service endpoint
-  ```
+    ```shell
+    panic: failed to decrypt keystore: InvalidEndpointException: Unable to load credentials from service endpoint
+    ```
 
-  This means that the region is not detected correctly. To fix this, run the relayer command with the region environment variable.
+    This means that the region is not detected correctly. To fix this, run the relayer command with the region environment variable.
 
-  ```shell
-  AWS_REGION=<region> centralized-relay keystore init
-  ```
-
-5. If you get kms key already exists error while `centralized-relay keystore init`.
-
-  Open config file and remove the field `kms-key-id`.
+    ```shell
+    AWS_REGION=<region> centralized-relay keystore init
+    ```
