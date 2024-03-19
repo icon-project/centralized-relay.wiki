@@ -1,211 +1,202 @@
-Currently only aws kms is supported.
+In this section, we will go through the installation process of Centralized Relay.
 
-The kms is used to encrypt and decrypt the keystore files.
+## Prerequisites
 
-Currently the relay encrypts the keystore password and stores it in the keystore file. The relay decrypts the password from the keystore file and uses it to sign the messages.
+1. **Go Language**: [optional] Version 1.21.0 or higher. Make sure to have Go properly installed and configured on your system.
+  For detailed installation instructions, please visit the [Go Installation Guide](https://go.dev/doc/install).
 
-The purpose of encrypting the password is to prevent the password from being exposed in the keystore file. This is to prevent the password from being exposed in case the keystore file is compromised.
-Also the ability to quickly change the password without having to change the keystore file.
+2. **GNU Make**:
+  This is an essential build automation tool used to compile and build the project from source files.
 
-## AWS KMS
+3. **Docker**: This is an essential containerization tool used to run e2e tests.
+  To install Docker on your system, refer to the [Docker Official Website](https://www.docker.com/).
+  For information about the e2e tests, refer to the [e2e tests](<https://github.com/icon-project/centralized-relay/tree/main/test>) section.
 
-The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials.
-The relay also needs the AWS region to be set in the `~/.aws/config` file. The relay uses the default region to access the AWS region.
+4. **GIT**: This is an essential version control tool used to clone the project from the repository.
+  To install GIT on your system, refer to the [GIT Official Website](https://git-scm.com/).
 
-The aws credentials and region configuration are also accepted as environment variables and given preference over the configuration files.
-This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html).
+5. **wget**: This is an essential tool used to download the binaries from the release.
+  To install wget on your system, refer to the [wget Official Website](https://www.gnu.org/software/wget/).
 
-### Prerequisites
+6. **tar**: This is an essential tool used to extract the project from the tarball.
+  To install tar on your system, refer to the [tar Official Website](https://www.gnu.org/software/tar/).
 
-- **AWS CLI**: This is an essential tool used to interact with AWS services.
-  To install AWS CLI on your system, refer to the [AWS CLI Official Website](https://aws.amazon.com/cli/).
+7. **aws-cli**: This is an essential tool used to configure the AWS KMS with relayer.
+  To install aws-cli on your system, refer to the [aws-cli Official Website](https://aws.amazon.com/cli/).
 
-- Check if aws cli is configured correctly.
+8. **Contracts**: Relayer uses xcall and bridge connection contracts with xcall.
+   Resources for the deploying contracts can be found [Resource](Resources)
+
+## Installation
+
+  1. Prepare the environment
+
+  | CPU | RAM | Storage |
+  | --- | --- | ------- |
+  | 2 vCPUs | 4 GB | 8* GB |
+
+  **Note:** The above configuration is recommended for the production environment.
+
+  Relay has been tested on the following operating systems:
+
+- Ubuntu 22.04 and later
+- MacOS 16.0 and later
+- Amazon Linux 2
+- Arch Linux
+
+1. For installation you can either clone the repo and install or download the binaries:
+
+- **Build the project from source** (recommended for development and testing purposes skip to step 2 below for production environment)
+
+  Install the required packages
 
   ```shell
-  aws sts get-caller-identity
+  ## for ubuntu and debian
+  sudo apt-get update && sudo apt-get install -y wget tar make git golang-go
   ```
 
-  If the above command returns the account id, the aws cli is configured correctly.
+  ```shell
+  ## for mac, assuming you have homebrew installed
+  brew install wget tar make git
+  ```
 
-### Configuration
+  ```shell
+  ## for amazon linux
+  sudo yum update && sudo yum install -y wget tar make git go
+  ```
 
-1. Create a iam role for kms assuming the role from the ec2 instance that will be running the relay.
+  ```shell
+  ## for arch linux
+  sudo pacman -Syu && sudo pacman -S wget tar make git go --noconfirm
+  ```
 
-    `kms-role-trust-policy.json`
+  ```shell
+  git clone https://github.com/icon-project/centralized-relay.git
+  cd centralized-relay
+  make install
+  ```
 
-    ```json
-    {
-      "Version": "2012-10-17",
-      "Statement": [
-        {
-          "Effect": "Allow",
-          "Principal": {
-            "Service": "ec2.amazonaws.com"
-          },
-          "Action": "sts:AssumeRole"
-        }
-      ]
-    }
+  **Note**: The above command will build the project and install the binary in the `$GOPATH/bin` directory.
+
+  Add the go binary path to the system environment variable.
+
+  ```shell
+  ## for bash
+  echo "export GOPATH=${GOPATH-:~/go}/bin" >> ~/.bashrc
+  echo "export PATH=$PATH:$GOPATH" >> ~/.bashrc
+  source ~/.bashrc
+  ```
+
+  ```shell
+  ## for zsh
+  echo "export GOPATH=${GOPATH-:~/go}/bin" >> ~/.zshrc
+  echo "export PATH=$PATH:$GOPATH" >> ~/.zshrc
+
+  source ~/.zshrc
+  ```
+
+  ```shell
+  ln -sf $(which centralized-relay) /usr/bin/crly
+  ```
+
+  Verify the installation and explore all the commands, sub commands and their usages.
+
+    ```shell
+    centralized-relay --version
+    ```
+
+- **Download binaries from [releases page](<https://github.com/icon-project/centralized-relay/tags>).**
+
+  ```shell
+  ## for version v1.1.0
+
+  wget https://github.com/icon-project/centralized-relay/releases/download/v1.1.0/centralized-relay_1.1.0_linux_amd64.tar.gz
+  tar -xvf centralized-relay_1.1.0_linux_amd64.tar.gz ## for linux x86_64
+  ```
+
+  Verify the installation and explore all the commands, sub commands and their usages.
+
+  ```shell
+  ./centralized-relay_1.1.0_linux_amd64/centralized-relay --version
+  ```
+
+  ```shell
+  mv /centralized-relay_1.1.0_linux_amd64/centralized-relay /usr/bin/crly ## rename centralized-relay binary to something shorter
+  ```
+
+## Configuration
+
+1. Add chains to configuration file
+
+    Follow through the [Configuration](Configuration) guide to add chains to the relay.
+
+2. Verify the configured chains
+
+    ```shell
+    crly chains list
+    ```
+
+3. Configure key store
+
+    More information about configuring keystore is here: [Keystore](Keystore)
+
+4. Configure contracts
+
+    In this step, you can review the contract details, chain details, and keystore details. Contracts deploymnet instructions can be found [here](Resources)
+
+    Add the contract details to the configuration file in the `contracts` section for each chain. Both `xcall` and `connection` are supported individually.
+
+5. Review the configuration file
+
+    ```shell
+    crly config show
+    ```
+
+6. Create systemd configuration
+
+    This step will guide you through the configurating the relay to run as a service on the system using systemd init system.
+
+    This is only required if you want to run the relay as a service.
+
+    ```shell
+    sudo nano /etc/systemd/system/centralized-relay.service
     ```
 
     ```shell
-    aws iam create-role --role-name centralized-relay-kms --assume-role-policy-document file://kms-role-trust-policy.json
+    [Unit]
+    Description=Centralized Relay
+    After=network.target
+
+    [Service]
+    Type=simple
+    Environment=AWS_REGION=us-east-1    # change the region you want to run using if using KMS
+    Environment=AWS_PROFILE=default      # change the profile you want to run using if using KMS
+    User=ec2-user                       # change the user you want to run using, default is ec2-user on amazon linux 2 and ubuntu for ubuntu
+    ExecStart=/usr/bin/crly start       # assuming the binary is moved to /usr/bin/crly
+    Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
     ```
 
-2. Create policy for kms access.
+7. Configure the relay to run as a service
 
-    Create `kms-policy.json`.
-
-    ```json
-    {
-        "Version": "2012-10-17",
-        "Statement": [
-          {
-            "Sid": "CentralizedRelayKmsPolicy",
-            "Effect": "Allow",
-            "Action": [
-              "kms:Decrypt",
-              "kms:Encrypt",
-              "kms:ReEncrypt*",
-              "kms:CreateKey",
-              "kms:DescribeKey"
-            ],
-            "Resource": "*"
-          }
-        ]
-    }
+    ```shell
+    sudo systemctl daemon-reload
     ```
 
     ```shell
-    aws iam put-role-policy --role-name centralized-relay-kms --policy-name centralized-relay-kms --policy-document file://kms-policy.json
+    sudo systemctl --now enable centralized-relay
     ```
 
-    _**Note the policy arn from the output of the above command.**_
-
-3. Attach the policy to the role created in step 1.
+8. Verify the service
 
     ```shell
-    aws iam attach-role-policy --role-name centralized-relay-kms --policy-arn <policy-arn>
+    sudo systemctl status centralized-relay
     ```
 
-4. (optional) Configure EC2 Instance. _(Following coomand is only required if you want to use ec2 instance, step 5 is required if you're not using EC2 instance.)_
-
-    1. Create instance profile.
-
-        ```shell
-        aws iam create-instance-profile --instance-profile-name centralized-relay-kms
-        ```
-
-    2. Add role to instance policy
-
-        ```shell
-        aws iam add-role-to-instance-profile --instance-profile-name centralized-relay-kms --role-name centralized-relay-kms
-        ```
-
-    3. Attach instance profile to the ec2 instance.
-
-        Create an ec2 instance from aws console and note the instance id.
-
-        ```shell
-        aws ec2 associate-iam-instance-profile --instance-id <instance-id> --iam-instance-profile Name=centralized-relay-kms
-        ```
-
-5. (optional) Create IAM user for the relay. **_Following steps are only required if you're not using AWS EC2 instance._**
-
-      1. Create a user.
-
-          ```shell
-          aws iam create-user --user-name centralized-relay-kms
-          ```
-
-      2. Create policy for the user.
-
-          ```shell
-          ## create policy for the user
-          aws iam put-user-policy --user-name centralized-relay-kms --policy-name centralized-relay-kms --policy-document file://kms-policy.json
-          ```
-
-      3. Attach policy to the user.
-
-          ```shell
-          aws iam attach-user-policy --user-name centralized-relay-kms --policy-arn <policy-arn>
-          ```
-
-      4. Create access key for the user.
-
-          ```shell
-          aws iam create-access-key --user-name centralized-relay-kms
-          ```
-
-          _Note the access key and secret key from the output of the above command._
-
-      5. Configure the aws cli with the access key and secret key.
-
-          ```shell
-          aws configure --profile centralized-relay-kms ## configure the aws cli with the access key and secret key
-          ```
-
-6. Create a kms key.
+9. Live logs ( ctrl + c to exit )
 
     ```shell
-    centralized-relay keystore init
-    ```
-
-    This will create a kms key and store the key id in the config file `kms-key-id` field.
-
-    verify using the following command.
-
-    ```shell
-    centralized-relay config show
-    ```
-
-### Troubleshooting
-
-1. If you get the following error while running the relay.
-
-    ```shell
-    panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    ```
-
-    This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
-
-    ```shell
-    aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
-    ```
-
-2. If you get the following error while running the relay.
-
-    ```shell
-    panic: failed to decrypt keystore: InvalidCiphertextException: null
-    ```
-
-    This means that the kms key created in step 4 is not the same as the one stored in the config file. To fix this, run the following command.
-
-    ```shell
-    centralized-relay keystore init
-    ```
-
-3. If you get the following error while running the relay.
-
-    ```shell
-    panic: failed to decrypt keystore: AccessDeniedException: User: arn:aws:sts::xxxxxxxxxxxx:assumed-role/centralized-relay-kms-role/i-xxxxxxxxxxxx is not authorized to perform: kms:CreateKey on resource: arn:aws:kms:us-east-1:xxxxxxxxxxxx:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-    ```
-
-    This means that the role created in step 1 is not able to access the kms key created in step 4. To fix this, attach the kms policy created in step 2 to the role created in step 1.
-
-    ```shell
-    aws iam attach-role-policy --role-name centralized-relay-kms-role --policy-arn <policy-arn>
-    ```
-
-4. If you get `the host https://kms..amazonaws.com not found` error.
-
-    ```shell
-    panic: failed to decrypt keystore: InvalidEndpointException: Unable to load credentials from service endpoint
-    ```
-
-    This means that the region is not detected correctly. To fix this, run the relayer command with the region environment variable.
-
-    ```shell
-    AWS_REGION=<region> centralized-relay keystore init
+    sudo journalctl -u centralized-relay -f
     ```
