@@ -61,18 +61,27 @@ This behaviour is according to the [AWS SDK for Go](https://docs.aws.amazon.com/
     {
         "Version": "2012-10-17",
         "Statement": [
-          {
-            "Sid": "CentralizedRelayKmsPolicy",
-            "Effect": "Allow",
-            "Action": [
-              "kms:Decrypt",
-              "kms:Encrypt",
-              "kms:ReEncrypt*",
-              "kms:CreateKey",
-              "kms:DescribeKey"
-            ],
-            "Resource": "*"
-          }
+            {
+                "Sid": "VisualEditor0",
+                "Effect": "Allow",
+                "Action": [
+                    "kms:GetPublicKey",
+                    "kms:Decrypt",
+                    "kms:ListKeyPolicies",
+                    "kms:GetKeyPolicy",
+                    "kms:ListResourceTags",
+                    "kms:CreateCustomKeyStore",
+                    "kms:ReEncrypt*",
+                    "kms:TagResource",
+                    "kms:Encrypt",
+                    "kms:GetKeyRotationStatus",
+                    "kms:CreateAlias",
+                    "kms:DescribeKey",
+                    "kms:CreateKey",
+                    "kms:ConnectCustomKeyStore"
+                ],
+                "Resource": "*"
+            }
         ]
     }
     ```
