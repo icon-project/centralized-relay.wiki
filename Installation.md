@@ -169,10 +169,12 @@ In this section, we will go through the installation process of Centralized Rela
 
     [Service]
     Type=simple
-    Environment=AWS_REGION=us-east-1    # change the region you want to run using if using KMS
-    Environment=AWS_PROFILE=default      # change the profile you want to run using if using KMS
+    # Environment=AWS_REGION=us-east-1    # uncomment and change the region you want to run using if using KMS
+    # Environment=AWS_PROFILE=default      # uncomment and change the profile you want to run using if using KMS
     User=ec2-user                       # change the user you want to run using, default is ec2-user on amazon linux 2 and ubuntu for ubuntu
+    ExecStartPre=/bin/rm -f /tmp/relayer.sock
     ExecStart=/usr/bin/crly start       # assuming the binary is moved to /usr/bin/crly
+    KillSignal=SIGINT
     Restart=on-failure
 
     [Install]
@@ -199,4 +201,10 @@ In this section, we will go through the installation process of Centralized Rela
 
     ```shell
     sudo journalctl -u centralized-relay -f
+    ```
+
+10. Restart the service
+
+    ```shell
+    sudo systemctl restart centralized-relay
     ```
