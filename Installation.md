@@ -197,14 +197,16 @@ In this section, we will go through the installation process of Centralized Rela
     sudo systemctl status centralized-relay
     ```
 
-9. Live logs ( ctrl + c to exit )
+## Helpful commands
 
-    ```shell
-    sudo journalctl -u centralized-relay -f
-    ```
+  1. Live logs ( ctrl + c to exit )
 
-10. Restart the service
+      ```shell
+      sudo journalctl -u centralized-relay -f
+      ```
 
-    ```shell
-    sudo systemctl restart centralized-relay
-    ```
+  2. Restart the service
+
+      ```shell
+      sudo systemctl restart centralized-relay
+      ```
