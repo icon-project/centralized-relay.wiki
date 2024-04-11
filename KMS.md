@@ -7,6 +7,14 @@ Currently the relay encrypts the keystore password and stores it in the keystore
 The purpose of encrypting the password is to prevent the password from being exposed in the keystore file. This is to prevent the password from being exposed in case the keystore file is compromised.
 Also the ability to quickly change the password without having to change the keystore file.
 
+## Local KMS
+
+The local kms is veru helpful for testing the relay without having to use the aws kms.
+
+The primary use of local kms is recommended for testing the relay without having to use the aws kms.
+
+The more information on the local kms can be found [here](Development#local-kms).
+
 ## AWS KMS
 
 The relay uses the AWS credentials stored in the `~/.aws/credentials` file. The relay uses the default profile to access the AWS credentials.
