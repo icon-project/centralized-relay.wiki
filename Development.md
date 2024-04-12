@@ -14,7 +14,7 @@
 
     _Verify the local KMS server is running by visiting [http://localhost:8080/](http://localhost:8080/)._
 
-4. Create a KMS key by running the following command:
+3. Create a KMS key by running the following command:
 
    ```bash
    AWS_ENDPOINT_URL=http://localhost:8080 centralized-relay keystore init
