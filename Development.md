@@ -12,12 +12,12 @@
 
     More information on the local KMS can be found [here](https://github.com/nsmithuk/local-kms)
 
-3. Verify the local KMS server is running by visiting [http://localhost:8080/](http://localhost:8080/).
+    _Verify the local KMS server is running by visiting [http://localhost:8080/](http://localhost:8080/)._
 
 4. Create a KMS key by running the following command:
 
    ```bash
-   AWS_ENDPOINT=http://localhost:8080 centralized-relay keystore init
+   AWS_ENDPOINT_URL=http://localhost:8080 centralized-relay keystore init
    ```
 
    More information such creating wallets and keystore files can be found [Keystore](Keystore) page.
