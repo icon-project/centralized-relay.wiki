@@ -19,5 +19,7 @@
    ```bash
    AWS_ENDPOINT_URL=http://localhost:8080 centralized-relay keystore init
    ```
+   📝 At least a dummy aws credential configuration is required for this to work at default aws config location (~/.aws)
+
 
    More information such creating wallets and keystore files can be found [Keystore](Keystore) page.
