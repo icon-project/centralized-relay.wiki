@@ -159,7 +159,7 @@ In this section, we will go through the installation process of Centralized Rela
     This is only required if you want to run the relay as a service.
 
     ```shell
-    sudo nano /etc/systemd/system/centralized-relay.service
+    systemctl edit --user --force --full centralized-relay
     ```
 
     ```shell
@@ -171,7 +171,6 @@ In this section, we will go through the installation process of Centralized Rela
     Type=simple
     # Environment=AWS_REGION=us-east-1    # uncomment and change the region you want to run using if using KMS
     # Environment=AWS_PROFILE=default      # uncomment and change the profile you want to run using if using KMS
-    User=ec2-user                       # change the user you want to run using, default is ec2-user on amazon linux 2 and ubuntu for ubuntu
     ExecStartPre=/bin/rm -f /tmp/relayer.sock
     ExecStart=/usr/bin/crly start       # assuming the binary is moved to /usr/bin/crly
     KillSignal=SIGINT
@@ -179,22 +178,23 @@ In this section, we will go through the installation process of Centralized Rela
 
     [Install]
     WantedBy=multi-user.target
+    Alias=crly
     ```
 
 7. Configure the relay to run as a service
 
     ```shell
-    sudo systemctl daemon-reload
+    systemctl daemon-reload --user
     ```
 
     ```shell
-    sudo systemctl --now enable centralized-relay
+    systemctl --now --user enable centralized-relay
     ```
 
 8. Verify the service
 
     ```shell
-    sudo systemctl status centralized-relay
+    systemctl status --user centralized-relay
     ```
 
 ## Helpful commands
@@ -202,11 +202,11 @@ In this section, we will go through the installation process of Centralized Rela
   1. Live logs ( ctrl + c to exit )
 
       ```shell
-      sudo journalctl -u centralized-relay -f
+      journalctl -u centralized-relay -f
       ```
 
   2. Restart the service
 
       ```shell
-      sudo systemctl restart centralized-relay
+      systemctl restart --user centralized-relay
       ```
