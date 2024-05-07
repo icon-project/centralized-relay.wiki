@@ -201,7 +201,7 @@ In this section, we will go through the installation process of Centralized Rela
   1. Live logs ( ctrl + c to exit )
 
       ```shell
-      journalctl -u centralized-relay -f
+      journalctl -u centralized-relay --user -f
       ```
 
   2. Restart the service
