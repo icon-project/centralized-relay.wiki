@@ -177,7 +177,7 @@ In this section, we will go through the installation process of Centralized Rela
     Restart=on-failure
 
     [Install]
-    WantedBy=multi-user.target
+    WantedBy=default.target
     ```
 
 7. Configure the relay to run as a service
