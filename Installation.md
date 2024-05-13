@@ -159,7 +159,7 @@ In this section, we will go through the installation process of Centralized Rela
     This is only required if you want to run the relay as a service.
 
     ```shell
-    systemctl edit --user --force --full centralized-relay
+    systemctl edit --force --full centralized-relay
     ```
 
     ```shell
@@ -177,23 +177,24 @@ In this section, we will go through the installation process of Centralized Rela
     Restart=on-failure
 
     [Install]
-    WantedBy=default.target
+    WantedBy=multi-user.target
+    Alias=crly
     ```
 
 7. Configure the relay to run as a service
 
     ```shell
-    systemctl daemon-reload --user
+    sudo systemctl daemon-reload
     ```
 
     ```shell
-    systemctl --now --user enable centralized-relay
+    sudo systemctl --now enable crly
     ```
 
 8. Verify the service
 
     ```shell
-    systemctl status --user centralized-relay
+    sudo systemctl status crly
     ```
 
 ## Helpful commands
@@ -201,11 +202,11 @@ In this section, we will go through the installation process of Centralized Rela
   1. Live logs ( ctrl + c to exit )
 
       ```shell
-      journalctl -u centralized-relay --user -f
+      sudo journalctl -u crly -f
       ```
 
   2. Restart the service
 
       ```shell
-      systemctl restart --user centralized-relay
+      sudo systemctl restart crly
       ```
