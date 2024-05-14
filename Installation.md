@@ -159,7 +159,7 @@ In this section, we will go through the installation process of Centralized Rela
     This is only required if you want to run the relay as a service.
 
     ```shell
-    systemctl edit --force --full centralized-relay
+    sudo systemctl edit --force --full centralized-relay
     ```
 
     ```shell
