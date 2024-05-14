@@ -178,7 +178,7 @@ In this section, we will go through the installation process of Centralized Rela
 
     [Install]
     WantedBy=multi-user.target
-    Alias=crly
+    Alias=crly.service
     ```
 
 7. Configure the relay to run as a service
