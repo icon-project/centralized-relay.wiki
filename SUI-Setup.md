@@ -1,6 +1,6 @@
 Given that all the contracts are deployed, follow the instructions below in sequence:
 1. Add the configuration file.
-2. Import the keystore.
+2. Import the keystore or create a new one.
 3. Finally, start the relayer.
 
 ## Chain Configuration
@@ -16,5 +16,13 @@ The configuration for SUI can either be added manually by editing the config fil
 * `centralized-relay chains add --file <path_to_config_file.json> <chain_name>`
 
 ## Keystore Setup
-You need to import a relayer keystore from the SUI wallet private key. This can be done using the following command:
-* `centralized-relay keystore import --chain <nid> --keystore <path_to_sui_private_key_file> --password <password>`. The list of private keys for SUI can be found in this path: `~/.sui/sui_config/sui.keystore` on the machine where SUI is installed. The relayer uses only the first private key when importing, so it is necessary to place the private key you intend to import at the first index in the `sui.keystore` file. The `password` is not required for the SUI keystore, so the password can be left empty, but the flag is still required.
+Keystore setup can be done in two ways: import from the existing private key or create a new one.
+### Import keystore from existing private key.
+This can be done using the following command:
+* `centralized-relay keystore import --chain <nid> --keystore <path_to_sui_private_key_file> --password <password>`.
+The private key file should contain the base64 encoded private key enclosed in square brackets as `[<base64-private-key>]`. 
+Password is not required in the SUI keystore but must still be provided in the command because the flag is required. In the production setup, it is recommended to delete the private key file from the machine after the import is successful.
+
+### Create a new keystore.
+A new keystore can be created using the following command:
+* `centralized-relay keystore new --chain <nid> --password <password>`. This command creates a new SUI keypair; encrypts the private key using  KMS and stores it in the keystore directory of the relayer. And returns the address of the new SUI keystore created in the relayer. Password is not required in the SUI keystore but must still be provided in the command because the flag is required. The address field in the relayer config file should be updated with this returned address. Also, this newly created address needs to be set as an admin in the connection module of the SUI xcall package.
