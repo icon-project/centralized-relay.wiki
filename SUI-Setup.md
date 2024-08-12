@@ -8,7 +8,7 @@ Given that all the contracts are deployed, follow the instructions below in sequ
 A sample config file for SUI can be found [here](https://github.com/icon-project/centralized-relay/blob/feature/sui-integration/example/configs/sui.json). Some important points to consider in the configuration are as follows:
 
 1. In the `xcall-package-ids` field, if the xcall package has been upgraded, you will also need to include the old package ID in this list. The order of package IDs should be in descending order, from the latest to the oldest.
-2. Dapp configuration is needed only for the relayer that functions as an executor. For a relayer that is not intended to act as an executor, the configuration for `dapp-package-id` and `dapp-modules` is not required.
+2. Dapp configuration is needed only for the relayer that functions as an executor. For the relayer that is not intended to act as an executor, the configuration for `dapp-package-id` and `dapp-modules` is not required.
 3. The `start-tx-digest` is the digest from which the relayer starts querying for events. If you need to start the relayer from a specific tx-digest, this field is useful. However, if you want the relayer to start querying events from the last saved tx-digest in the database, this field must be left empty.
 4. The `address` field represents the relayer's wallet address. This address needs to be set as an admin in the connection module of the SUI xcall package.
 
