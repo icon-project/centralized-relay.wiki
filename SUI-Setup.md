@@ -5,7 +5,7 @@ Given that all the contracts are deployed, follow the instructions below in sequ
 
 ## Chain Configuration
 
-A sample config file for SUI can be found [here](https://github.com/icon-project/centralized-relay/blob/feature/sui-integration/example/configs/sui.json). Some important points to consider in the configuration are as follows:
+A sample config file for SUI can be found [here](https://github.com/icon-project/centralized-relay/blob/main/example/configs/sui.json). Some important points to consider in the configuration are as follows:
 
 1. In the `xcall-package-ids` field, if the xcall package has been upgraded, you will also need to include the old package ID in this list. The order of package IDs should be in descending order, from the latest to the oldest.
 2. Dapp configuration is needed only for the relayer that functions as an executor. For the relayer that is not intended to act as an executor, the configuration for `dapp-package-id` and `dapp-modules` is not required.
