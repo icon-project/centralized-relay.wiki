@@ -169,6 +169,7 @@ In this section, we will go through the installation process of Centralized Rela
 
     [Service]
     Type=simple
+    User=ubuntu # change as required
     # Environment=AWS_REGION=us-east-1    # uncomment and change the region you want to run using if using KMS
     # Environment=AWS_PROFILE=default      # uncomment and change the profile you want to run using if using KMS
     ExecStartPre=/bin/rm -f /tmp/relayer.sock
